@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar PSAS PKWU Kelas XI</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --soft: #eaf0fa;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --teal: #0f766e;
+      --teal-soft: #ccfbf1;
+      --sp: #1db954;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe3f0;
+      --ok-bg: #dcfce7;
+      --ok-b: #16a34a;
+      --ok-t: #15803d;
+      --bad-bg: #fee2e2;
+      --bad-b: #dc2626;
+      --fs: 15px;
+    }
+    body.theme-sepia {
+      --bg: #f4ebd9;
+      --surface: #fbf6ec;
+      --soft: #efe3cc;
+      --primary: #7c3aed;
+      --primary-dark: #5b21b6;
+      --accent: #b45309;
+      --accent-soft: #fde68a;
+      --text: #2c2218;
+      --muted: #6b5b4b;
+      --border: #dfd0b6;
+    }
+    body.theme-dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --soft: #273549;
+      --primary: #60a5fa;
+      --primary-dark: #93c5fd;
+      --accent: #fbbf24;
+      --accent-soft: #453211;
+      --teal: #2dd4bf;
+      --teal-soft: #134e4a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --ok-bg: #143824;
+      --ok-b: #22c55e;
+      --ok-t: #86efac;
+      --bad-bg: #3f1818;
+      --bad-b: #ef4444;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: var(--fs);
+      line-height: 1.65;
+      padding-bottom: 142px;
+      transition: background .25s ease, color .25s ease, padding-bottom .25s ease;
+    }
+    body.min-pad {
+      padding-bottom: 32px;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #fff;
+      padding: 22px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, .12);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .badge {
+      background: rgba(255, 255, 255, .18);
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+    .cl-trigger {
+      background: rgba(255, 255, 255, .14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .28);
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: .74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .16s ease, transform .12s ease;
+    }
+    .cl-trigger:hover {
+      background: rgba(255, 255, 255, .24);
+    }
+    .cl-trigger:active {
+      transform: scale(.96);
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 1.48rem;
+      letter-spacing: -.015em;
+    }
+    .hero p {
+      margin: 0 0 14px;
+      font-size: .92rem;
+      opacity: .95;
+    }
+    .prog-box {
+      background: rgba(0, 0, 0, .22);
+      padding: 11px 14px;
+      border-radius: 13px;
+    }
+    .prog-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: .82rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .prog-track {
+      height: 9px;
+      background: rgba(255, 255, 255, .22);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0;
+      background: #fbbf24;
+      border-radius: 99px;
+      transition: width .32s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, .06);
+    }
+    .t-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill, .btn {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .12s ease, background .18s ease, border-color .18s ease;
+    }
+    .pill:hover, .btn:hover {
+      border-color: var(--primary);
+    }
+    .pill:active, .btn:active {
+      transform: scale(.96);
+    }
+    .pill {
+      border-radius: 99px;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    body.theme-dark .pill.active,
+    body.theme-dark .num,
+    body.theme-dark .sub {
+      color: #0f172a;
+    }
+    .search {
+      width: 100%;
+      padding: 9px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: .88rem;
+      transition: border-color .18s ease, background .18s ease;
+    }
+    .search:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, .03);
+    }
+    .hidden {
+      display: none;
+    }
+    .c-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      padding-bottom: 11px;
+      border-bottom: 2px solid var(--soft);
+      margin-bottom: 13px;
+    }
+    .c-title {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+    }
+    .num {
+      background: var(--primary);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: .92rem;
+      flex-shrink: 0;
+    }
+    .c-title h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      letter-spacing: -.01em;
+    }
+    .c-sub {
+      font-size: .78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .done {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: .78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .18s ease, border-color .18s ease, transform .12s ease;
+    }
+    .done:active {
+      transform: scale(.96);
+    }
+    .done.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-b);
+      color: var(--ok-t);
+    }
+
+    .note {
+      background: var(--soft);
+      border-left: 4px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: .92rem;
+    }
+    .local-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+    .local-box h4 {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: .96rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 11px;
+      margin-top: 8px;
+    }
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 13px;
+      font-size: .88rem;
+      transition: border-color .18s ease, transform .16s ease;
+    }
+    .box:hover {
+      border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+      transform: translateY(-1px);
+    }
+    .box h4 {
+      margin: 0 0 6px;
+      color: var(--primary-dark);
+      font-size: .95rem;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .loc {
+      font-size: .7rem;
+      font-weight: 700;
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 2px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    ul, ol {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+      margin: 10px 0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+    }
+    th {
+      background: var(--soft);
+      color: var(--primary-dark);
+    }
+
+    .q-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .q-item.ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-b);
+    }
+    .q-item.no {
+      background: var(--bad-bg);
+      border-color: var(--bad-b);
+    }
+    .q-opt {
+      display: flex;
+      gap: 8px;
+      padding: 5px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: .9rem;
+    }
+    .q-opt:hover {
+      background: rgba(128, 128, 128, .06);
+    }
+    .q-fb {
+      display: none;
+      margin-top: 7px;
+      padding: 8px 11px;
+      background: var(--surface);
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+      font-size: .84rem;
+    }
+    .q-fb.show {
+      display: block;
+    }
+    .sub {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .12s ease, filter .15s ease;
+    }
+    .sub:active {
+      transform: scale(.97);
+    }
+
+    /* Changelog Modal */
+    .cl-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(9, 13, 22, 0);
+      backdrop-filter: blur(0px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .28s ease, background .28s ease, backdrop-filter .28s ease, visibility .28s ease;
+    }
+    .cl-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      background: rgba(9, 13, 22, .56);
+      backdrop-filter: blur(7px);
+    }
+    .cl-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      border-radius: 22px;
+      padding: 1px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .32), rgba(255, 255, 255, .06) 45%, rgba(29, 185, 84, .28));
+      box-shadow: 0 28px 64px rgba(2, 6, 23, .45);
+      transform: translateY(22px) scale(.94);
+      opacity: 0;
+      transition: transform .42s cubic-bezier(.19, 1.16, .32, 1), opacity .28s ease;
+      will-change: transform, opacity;
+    }
+    .cl-backdrop.open .cl-sheet {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .cl-sheet.closing {
+      transform: translateY(10px) scale(.97);
+      opacity: 0;
+      transition: transform .2s cubic-bezier(.4, 0, .2, 1), opacity .18s ease;
+    }
+    .cl-inner {
+      border-radius: 21px;
+      padding: 18px;
+      background: color-mix(in srgb, var(--surface) 93%, transparent);
+      backdrop-filter: blur(18px);
+      color: var(--text);
+      overflow: hidden;
+    }
+    .cl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cl-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -.015em;
+    }
+    .cl-pill {
+      font-size: .72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--soft);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .cl-points {
+      list-style: none;
+      margin: 0 0 15px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .cl-points li {
+      position: relative;
+      margin: 0;
+      padding: 9px 11px 9px 25px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: .85rem;
+      line-height: 1.48;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: transform .36s cubic-bezier(.2, 1.1, .35, 1), opacity .28s ease;
+    }
+    .cl-points li::before {
+      content: "";
+      position: absolute;
+      left: 11px;
+      top: 15px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+    .cl-backdrop.open .cl-points li:nth-child(1) { transition-delay: .07s; opacity: 1; transform: translateY(0); }
+    .cl-backdrop.open .cl-points li:nth-child(2) { transition-delay: .13s; opacity: 1; transform: translateY(0); }
+    .cl-backdrop.open .cl-points li:nth-child(3) { transition-delay: .19s; opacity: 1; transform: translateY(0); }
+    .cl-ok {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--primary) 32%, transparent);
+      transition: transform .14s ease, filter .16s ease;
+    }
+    body.theme-dark .cl-ok {
+      color: #0f172a;
+    }
+    .cl-ok:hover {
+      filter: brightness(1.06);
+    }
+    .cl-ok:active {
+      transform: scale(.97);
+    }
+
+    /* Music Dock */
+    .fab {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, .94);
+      backdrop-filter: blur(14px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 99px;
+      padding: 8px 14px 8px 8px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, .38);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .fab:active {
+      transform: scale(.95);
+    }
+    .fab.show {
+      display: inline-flex;
+    }
+    .fab.play {
+      border-color: rgba(29, 185, 84, .65);
+    }
+    .fab-img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #262626;
+    }
+
+    .dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 860px;
+      z-index: 99;
+      border-radius: 20px;
+      background: rgba(15, 19, 28, .93);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, .11);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, .45);
+      color: #f8fafc;
+      overflow: hidden;
+      transition: transform .26s cubic-bezier(.22, 1, .36, 1), opacity .22s ease;
+    }
+    .dock.min {
+      opacity: 0;
+      transform: translate(-50%, 24px);
+      pointer-events: none;
+    }
+
+    .drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      padding: 0 14px;
+      background: rgba(10, 13, 20, .82);
+      border-bottom: 1px solid rgba(255, 255, 255, 0);
+      transition: max-height .32s cubic-bezier(.22, 1, .36, 1), opacity .22s ease, padding .25s ease, border-color .25s ease;
+    }
+    .drawer.open {
+      max-height: 54vh;
+      overflow-y: auto;
+      opacity: 1;
+      padding: 12px 14px;
+      border-bottom-color: rgba(255, 255, 255, .08);
+    }
+
+    .d-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: .84rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .ghost {
+      background: rgba(255, 255, 255, .07);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, .13);
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: .72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .16s, border-color .16s, transform .12s;
+    }
+    .ghost:hover {
+      background: rgba(255, 255, 255, .14);
+      border-color: rgba(255, 255, 255, .28);
+    }
+    .ghost:active {
+      transform: scale(.95);
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .sug-list {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 7px;
+      max-height: 165px;
+      overflow-y: auto;
+      padding: 5px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+    .sug-list.show {
+      display: flex;
+    }
+    .sug-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, .04);
+      cursor: pointer;
+      transition: background .16s, transform .14s;
+    }
+    .sug-item:hover {
+      background: rgba(29, 185, 84, .18);
+    }
+    .sug-item:active {
+      transform: scale(.98);
+    }
+    .sug-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .sug-cover {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #262626;
+    }
+    .sug-title {
+      font-size: .8rem;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sug-add {
+      font-size: .68rem;
+      font-weight: 700;
+      color: #4ade80;
+      flex-shrink: 0;
+    }
+    .sug-status {
+      font-size: .74rem;
+      color: #94a3b8;
+      padding: 4px 6px;
+    }
+
+    .add-in {
+      width: 100%;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, .15);
+      background: rgba(255, 255, 255, .07);
+      color: #fff;
+      font-size: .8rem;
+      transition: border-color .18s, background .18s;
+    }
+    .add-in:focus {
+      outline: none;
+      border-color: var(--sp);
+      background: rgba(255, 255, 255, .1);
+    }
+    .add-in::placeholder {
+      color: #94a3b8;
+    }
+
+    .t-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .t-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .035);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background .18s ease, border-color .18s ease, transform .14s ease;
+    }
+    .t-row:hover {
+      background: rgba(255, 255, 255, .085);
+    }
+    .t-row:active {
+      transform: scale(.985);
+    }
+    .t-row.active {
+      background: rgba(29, 185, 84, .16);
+      border-color: rgba(29, 185, 84, .45);
+    }
+    .t-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+    .thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #262626;
+      transition: transform .2s ease;
+    }
+    .t-row.active .thumb {
+      transform: scale(1.04);
+    }
+    .t-name {
+      font-size: .85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color .18s ease;
+    }
+    .t-row.active .t-name {
+      color: #4ade80;
+    }
+    .t-dur {
+      font-size: .7rem;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .bar {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .now {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .cov {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #262626;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+      transition: transform .25s ease, opacity .2s ease;
+    }
+    .cov.play {
+      transform: scale(1.04);
+    }
+    .now-title {
+      font-size: .86rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity .16s ease;
+    }
+    .now-sub {
+      font-size: .71rem;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ctrls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ibtn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: .92rem;
+      transition: background .15s, color .15s, transform .12s;
+    }
+    .ibtn:hover {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+    }
+    .ibtn:active {
+      transform: scale(.9);
+    }
+    .ibtn.on {
+      color: #4ade80;
+      background: rgba(29, 185, 84, .15);
+    }
+    .pbtn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--sp);
+      color: #052e16;
+      font-weight: 800;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: transform .14s ease, filter .15s ease;
+    }
+    .pbtn:hover {
+      filter: brightness(1.06);
+    }
+    .pbtn:active {
+      transform: scale(.92);
+    }
+    .prog {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .7rem;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+    }
+    .seek, .vol {
+      accent-color: var(--sp);
+      height: 4px;
+      cursor: pointer;
+    }
+    .seek {
+      flex: 1;
+    }
+    .vol {
+      width: 58px;
+    }
+    @media (max-width: 620px) {
+      .vol, #shufBtn, #repBtn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-badges">
+          <span class="badge">PSAS PKWU Kelas XI</span>
+          <span class="badge">Music Player</span>
+        </div>
+        <button class="cl-trigger" type="button" onclick="openChangelog()">changelog v1.2</button>
+      </div>
+      <h1>Rangkuman 9 Kisi-Kisi PSAS PKWU</h1>
+      <p>Bahasa santai Bab 1–3 + potensi daerah <strong>Makassar</strong> &amp; <strong>Surabaya</strong>.</p>
+      <div class="prog-box">
+        <div class="prog-head"><span>Progress Paham</span><span id="progText">0 / 9 (0%)</span></div>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="t-row">
+        <div class="pills">
+          <button class="pill active" onclick="filterSec('all',this)">Semua</button>
+          <button class="pill" onclick="filterSec('b1',this)">Kisi 1</button>
+          <button class="pill" onclick="filterSec('b2',this)">Kisi 2–4</button>
+          <button class="pill" onclick="filterSec('b3',this)">Kisi 5–7</button>
+          <button class="pill" onclick="filterSec('pr',this)">Kisi 8–9</button>
+          <button class="pill" onclick="filterSec('qz',this)">Kuis</button>
+        </div>
+        <div>
+          <button class="btn" onclick="chFont(-1)">A-</button>
+          <button class="btn" onclick="chFont(1)">A+</button>
+          <button class="btn" onclick="setTheme('')">☀️</button>
+          <button class="btn" onclick="setTheme('theme-sepia')">📜</button>
+          <button class="btn" onclick="setTheme('theme-dark')">🌙</button>
+        </div>
+      </div>
+      <input class="search" id="qInput" placeholder="Cari materi (Sumba, Dinoyo, Kotagede, Makassar, 6M, silica gel...)" oninput="doSearch()" />
+    </div>
+
+    <section class="card" data-cat="b1" id="k1">
+      <div class="c-head"><div class="c-title"><span class="num">1</span><div><h2>10 Kerajinan Nusantara</h2><div class="c-sub">Bahan, Alat, Teknik &amp; Keunikan</div></div></div><button class="done" onclick="togDone(1)">⬜ Paham</button></div>
+      <div class="note">Fokus hafalkan: <strong>Bahan</strong>, <strong>Alat</strong>, <strong>Teknik</strong>, dan <strong>Keunikan</strong> tiap kerajinan.</div>
+      <div class="grid">
+        <div class="box"><div class="top"><strong>1. Tenun Sumba</strong><span class="loc">NTT</span></div><div><b>Bahan:</b> Benang kapas &amp; pewarna alami. <b>Teknik:</b> Tenun ikat (benang lungsi diikat lalu dicelup). <b>Unik:</b> Motif hewan simbolik &amp; status sosial.</div></div>
+        <div class="box"><div class="top"><strong>2. Wayang Kulit</strong><span class="loc">Jateng/DIY</span></div><div><b>Bahan:</b> Kulit sapi/kerbau samak &amp; tanduk. <b>Alat:</b> Tatah. <b>Teknik:</b> Dipahat &amp; disungging. <b>Unik:</b> Filosofi karakter &amp; diakui UNESCO.</div></div>
+        <div class="box"><div class="top"><strong>3. Gerabah Kasongan</strong><span class="loc">Bantul</span></div><div><b>Bahan:</b> Tanah liat, air, pasir. <b>Teknik:</b> Putar, pilin, pijat, cetak; bakar 600–800°C. <b>Unik:</b> Permukaan lebih kasar, fungsi pakai.</div></div>
+        <div class="box"><div class="top"><strong>4. Keramik Dinoyo</strong><span class="loc">Malang</span></div><div><b>Bahan:</b> Tanah liat putih/kaolin &amp; glasir. <b>Teknik:</b> Bakar &gt;1000°C. <b>Unik:</b> Lapisan glasir halus, mengilap &amp; kedap air.</div></div>
+        <div class="box"><div class="top"><strong>5. Ukiran Jepara</strong><span class="loc">Jateng</span></div><div><b>Bahan:</b> Kayu jati. <b>Teknik:</b> Pahat diawali sketsa. <b>Unik:</b> Motif daun trubusan &amp; jumbai, awet hingga 20 tahun.</div></div>
+        <div class="box"><div class="top"><strong>6. Batik Nusantara</strong><span class="loc">Solo/Cirebon</span></div><div><b>Bahan:</b> Kain mori, malam, pewarna. <b>Alat:</b> Canting, gawangan, wajan. <b>Teknik:</b> Tulis/cap + pelorodan. <b>Unik:</b> Motif daerah &amp; UNESCO.</div></div>
+        <div class="box"><div class="top"><strong>7. Perak Kotagede</strong><span class="loc">DIY</span></div><div><b>Bahan:</b> Perak. <b>Teknik:</b> Tempa, cetak tuang (<i>cire perdue</i>), patri/solder. <b>Unik:</b> Detail rumit &amp; motif alam.</div></div>
+        <div class="box"><div class="top"><strong>8. Ukiran Asmat</strong><span class="loc">Papua</span></div><div><b>Bahan:</b> Kayu hutan. <b>Alat:</b> Kulit kerang, kapak batu, taring babi. <b>Teknik:</b> Tanpa sketsa. <b>Unik:</b> Nama &amp; penghormatan leluhur.</div></div>
+        <div class="box"><div class="top"><strong>9. Sulam Minang</strong><span class="loc">Sumbar</span></div><div><b>Bahan:</b> Beludru &amp; benang emas. <b>Teknik:</b> Sulam tangan. <b>Unik:</b> Mewah untuk baju adat &amp; <i>suntiang</i>.</div></div>
+        <div class="box"><div class="top"><strong>10. Sulam Koto Gadang</strong><span class="loc">Sumbar</span></div><div><b>Bahan:</b> Satin/sutra &amp; benang sutra. <b>Alat:</b> Pamedangan. <b>Unik:</b> Teknik <i>suji caia</i> (gradasi) &amp; <i>kapalo samek</i>.</div></div>
+      </div>
+    </section>
+
+    <section class="card" data-cat="b2" id="k2">
+      <div class="c-head"><div class="c-title"><span class="num">2</span><div><h2>Potensi Lokal</h2><div class="c-sub">Fisik, Nonfisik, Surabaya &amp; Makassar</div></div></div><button class="done" onclick="togDone(2)">⬜ Paham</button></div>
+      <div class="note"><b>Potensi lokal:</b> Kekayaan alam, budaya, dan SDM khas daerah untuk bahan/ide berkarya.</div>
+      <div class="grid">
+        <div class="box"><h4>Potensi Fisik</h4><ul><li><b>Tanah, Air, Logam, Batu, Kayu/Bambu, Kulit:</b> Tanah liat, kerang, eceng gondok, rotan, kayu jati.</li><li><b>Limbah:</b> Bubur kertas, plastik, kaleng, kulit jagung.</li></ul></div>
+        <div class="box"><h4>Potensi Nonfisik</h4><ul><li>Keindahan alam, tenaga kerja terampil, iklim/angin, cerita rakyat, aksara &amp; tradisi.</li></ul></div>
+        <div class="box"><h4>Surabaya</h4><ul><li>Bambu Keputih, mangrove Wonorejo, kerang Kenjeran, limbah kota, ikon Sura &amp; Baya.</li></ul></div>
+        <div class="local-box" style="margin:0;"><h4>Makassar</h4><ul><li>Kerang pesisir Losari/Spermonde, kayu hitam/rotan, tenun <i>Lipaq Sabbe</i>, Perahu Pinisi, Aksara Lontara.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="card" data-cat="b2" id="k3">
+      <div class="c-head"><div class="c-title"><span class="num">3</span><div><h2>Faktor Pendukung Usaha (6M)</h2><div class="c-sub">Perencanaan Usaha Kerajinan</div></div></div><button class="done" onclick="togDone(3)">⬜ Paham</button></div>
+      <table>
+        <thead><tr><th>6M</th><th>Makna</th></tr></thead>
+        <tbody>
+          <tr><td><b>Man</b></td><td>SDM perencana &amp; pembuat produk (faktor utama).</td></tr>
+          <tr><td><b>Money</b></td><td>Modal dana bahan, produksi, upah, dan promosi.</td></tr>
+          <tr><td><b>Material</b></td><td>Bahan baku utama &amp; pelengkap.</td></tr>
+          <tr><td><b>Machine</b></td><td>Alat &amp; mesin agar kerja cepat dan presisi.</td></tr>
+          <tr><td><b>Method</b></td><td>Cara kerja / SOP standar mutu produk.</td></tr>
+          <tr><td><b>Market</b></td><td>Sasaran pembeli / konsumen.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" data-cat="b2" id="k4">
+      <div class="c-head"><div class="c-title"><span class="num">4</span><div><h2>Design Thinking</h2><div class="c-sub">5 Tahap Non-Linear</div></div></div><button class="done" onclick="togDone(4)">⬜ Paham</button></div>
+      <ol>
+        <li><b>Empathize:</b> Amati &amp; wawancarai kebutuhan calon pembeli.</li>
+        <li><b>Define:</b> Rumuskan masalah utama dari hasil empati.</li>
+        <li><b>Ideate:</b> <i>Brainstorming</i> ide solusi produk kreatif.</li>
+        <li><b>Prototyping:</b> Buat sampel / studi model awal.</li>
+        <li><b>Testing:</b> Uji coba ke pembeli &amp; perbaiki dari <i>feedback</i>.</li>
+      </ol>
+    </section>
+
+    <section class="card" data-cat="b3" id="k5">
+      <div class="c-head"><div class="c-title"><span class="num">5</span><div><h2>Kemasan Produk</h2><div class="c-sub">Fungsi, Jenis &amp; Teknik</div></div></div><button class="done" onclick="togDone(5)">⬜ Paham</button></div>
+      <div class="note"><b>Fungsi:</b> Protektif (melindungi) &amp; Promosional (menarik minat beli, daya tarik visual &amp; praktis).</div>
+      <div class="grid">
+        <div class="box"><h4>Jenis Kemasan</h4><ul><li><b>Primer:</b> Menempel langsung pada produk.</li><li><b>Sekunder:</b> Membungkus beberapa kemasan primer.</li><li><b>Tersier/Kuarter:</b> Pengiriman massal (peti, palet).</li></ul></div>
+        <div class="box"><h4>Teknik per Bahan</h4><ul><li><b>Logam:</b> Kotak kaca/akrilik.</li><li><b>Batu:</b> <i>Bubble wrap</i> saat kirim.</li><li><b>Bahan Alam:</b> Kraft/kardus + <b>silica gel</b> antijamur.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="card" data-cat="b3" id="k6">
+      <div class="c-head"><div class="c-title"><span class="num">6</span><div><h2>Logo Merek</h2><div class="c-sub">Jenis &amp; Langkah Membuat</div></div></div><button class="done" onclick="togDone(6)">⬜ Paham</button></div>
+      <p style="margin:0 0 8px;"><b>Jenis:</b> <i>Picture mark</i> (ikon), <i>Letter mark</i> (tulisan/tipografi), dan <i>Kombinasi</i>.</p>
+      <ol>
+        <li>Tentukan tujuan &amp; karakter merek.</li>
+        <li>Analisis kompetitor.</li>
+        <li>Cari inspirasi visual lokal.</li>
+        <li>Buat sketsa pensil.</li>
+        <li>Digitalisasi (Canva, CorelDRAW, dll.).</li>
+      </ol>
+    </section>
+
+    <section class="card" data-cat="b3" id="k7">
+      <div class="c-head"><div class="c-title"><span class="num">7</span><div><h2>Label Kemasan</h2><div class="c-sub">Syarat &amp; 5 Info Wajib</div></div></div><button class="done" onclick="togDone(7)">⬜ Paham</button></div>
+      <div class="note">Harus komunikatif &amp; pakai warna <b>tidak terlalu gelap</b> agar terbaca jelas.</div>
+      <ol>
+        <li>Nama &amp; merek produk.</li>
+        <li>Nama &amp; alamat produsen.</li>
+        <li>Bahan / komposisi.</li>
+        <li>Simbol / petunjuk perawatan.</li>
+        <li>Ukuran / dimensi produk.</li>
+      </ol>
+    </section>
+
+    <section class="card" data-cat="pr" id="k8">
+      <div class="c-head"><div class="c-title"><span class="num">8</span><div><h2>Ide Rancangan Produk</h2><div class="c-sub">Alur Produksi &amp; K3</div></div></div><button class="done" onclick="togDone(8)">⬜ Paham</button></div>
+      <div class="local-box" style="margin:0;">
+        <h4>Lampu Tidur Pinisi Cangkang Kerang (Makassar)</h4>
+        <ul>
+          <li><b>Pembahanan:</b> Bersihkan kerang, potong kayu rangka, siapkan lampu LED.</li>
+          <li><b>Pembentukan/Perakitan:</b> Rakit siluet layar Pinisi &amp; tempel kerang + motif Lontara.</li>
+          <li><b>Finishing &amp; K3:</b> Amplas, lapisi politur/melamin; pakai sarung tangan, masker &amp; kacamata.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" data-cat="pr" id="k9">
+      <div class="c-head"><div class="c-title"><span class="num">9</span><div><h2>Refleksi Kemasan</h2><div class="c-sub">Evaluasi &amp; Rancangan Lengkap</div></div></div><button class="done" onclick="togDone(9)">⬜ Paham</button></div>
+      <p style="margin:0 0 6px;"><b>Refleksi:</b> Aman/protektif, identitas lokal/promosional, praktis, dan ramah lingkungan.</p>
+      <p style="margin:0;"><b>Contoh:</b> <i>Bubble wrap</i> (primer) &rarr; boks kraft/kardus + <i>silica gel</i> (sekunder) &rarr; logo kombinasi Pinisi &rarr; label terang berisi info 1–5.</p>
+    </section>
+
+    <section class="card" data-cat="qz" id="qzSec">
+      <h2 style="margin:0 0 10px; color:var(--primary-dark);">Latihan Soal Kilat</h2>
+      <div id="qBox"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;">
+        <button class="sub" onclick="gradeQ()">Cek Nilai</button>
+        <button class="btn" style="padding:9px 14px;" onclick="renderQ()">Ulangi</button>
+        <span id="qScore" style="font-weight:800;"></span>
+      </div>
+    </section>
+  </div>
+
+  <div class="cl-backdrop" id="clBackdrop" onclick="if(event.target===this)closeChangelog()">
+    <div class="cl-sheet" id="clSheet" role="dialog" aria-modal="true" aria-labelledby="clTitle">
+      <div class="cl-inner">
+        <div class="cl-top">
+          <h3 class="cl-title" id="clTitle">Changelog By Marvel</h3>
+          <span class="cl-pill">v1.2</span>
+        </div>
+        <ul class="cl-points">
+          <li>Fix Music</li>
+          <li>new search bar buat langsung cari musik wkwk</li>
+          <li>pencet tombol lagu aja kalau mau ganti lagunya, ada tulisan "lagu" di music bar</li>
+        </ul>
+        <button class="cl-ok" type="button" onclick="closeChangelog()">oke</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="fab" id="fab" onclick="togMin(false)">
+    <img class="fab-img" id="fabImg" alt="" />
+    <span id="fabTxt">lagu</span>
+  </button>
+
+  <div class="dock" id="dock">
+    <div class="drawer" id="drawer">
+      <div class="d-head">
+        <span>daftar lagu</span>
+        <button class="ghost" onclick="togDrawer()">tutup</button>
+      </div>
+      <div class="search-wrap">
+        <div class="sug-list" id="sugList"></div>
+        <input id="songSearchIn" class="add-in" placeholder="ketik judul lagu disini" oninput="onSongType()" />
+      </div>
+      <div class="t-list" id="tList"></div>
+    </div>
+    <div class="bar">
+      <div class="bar-top">
+        <div class="now">
+          <img class="cov" id="cov" alt="" />
+          <div style="min-width:0;">
+            <div class="now-title" id="nowT">Test lagu wkwk, kalau mau ganti ke bawah aja</div>
+            <div class="now-sub" id="nowS">siap</div>
+          </div>
+        </div>
+        <div class="ctrls">
+          <button class="ibtn" id="shufBtn" onclick="togShuf()" title="acak">🔀</button>
+          <button class="ibtn" onclick="prevT()" title="sebelumnya">⏮</button>
+          <button class="pbtn" id="playBtn" onclick="togPlay()" title="play/pause">▶</button>
+          <button class="ibtn" onclick="nextT()" title="berikutnya">⏭</button>
+          <button class="ibtn on" id="repBtn" onclick="togRep()" title="ulangi">🔁</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:5px;">
+          <input type="range" class="vol" min="0" max="100" value="85" oninput="setVol(this.value)" />
+          <button class="ghost" onclick="togDrawer()">lagu</button>
+          <button class="ibtn" onclick="togMin(true)" title="sembunyikan">⌄</button>
+        </div>
+      </div>
+      <div class="prog">
+        <span id="tCur">0:00</span>
+        <input type="range" class="seek" id="seek" min="0" max="100" value="0" oninput="doSeek(this.value)" />
+        <span id="tTot">0:00</span>
+      </div>
+    </div>
+  </div>
+
+  <audio id="aud"></audio>
+
+  <script>
+    const TOTAL = 9;
+    let done = JSON.parse(localStorage.getItem('pkwu_done_v2') || '{}');
+    function updProg() {
+      let c = 0;
+      for (let i = 1; i <= TOTAL; i++) {
+        const b = document.querySelector(`#k${i} .done`);
+        if (done[i]) { c++; b.classList.add('ok'); b.textContent = 'Paham'; }
+        else { b.classList.remove('ok'); b.textContent = 'Tandai Paham'; }
+      }
+      const p = Math.round((c / TOTAL) * 100);
+      progText.textContent = `${c} / ${TOTAL} (${p}%)`;
+      progFill.style.width = p + '%';
+    }
+    function togDone(i) { done[i] = !done[i]; localStorage.setItem('pkwu_done_v2', JSON.stringify(done)); updProg(); }
+    function filterSec(cat, btn) {
+      document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.card').forEach(el => el.classList.toggle('hidden', cat !== 'all' && el.dataset.cat !== cat));
+    }
+    function doSearch() {
+      const q = qInput.value.toLowerCase().trim();
+      document.querySelectorAll('.card').forEach(el => {
+        if (el.id === 'qzSec') return;
+        el.classList.toggle('hidden', !!q && !el.textContent.toLowerCase().includes(q));
+      });
+    }
+    let fs = 15;
+    function chFont(d) { fs = Math.min(20, Math.max(13, fs + d)); document.documentElement.style.setProperty('--fs', fs + 'px'); }
+    function setTheme(t) { document.body.className = t; }
+
+    const qs = [
+      { q: '1. Ukiran tanpa sketsa memakai kulit kerang, kapak batu & taring babi berasal dari?', o: ['Jepara', 'Suku Asmat', 'Kasongan', 'Kotagede'], a: 1 },
+      { q: '2. Keramik Dinoyo (Malang) halus & kedap air karena dilapisi?', o: ['Malam', 'Glasir', 'Politur', 'Silica gel'], a: 1 },
+      { q: '3. Teknik sulam gradasi warna halus di Koto Gadang disebut?', o: ['Suji caia', 'Pelorodan', 'Tempa', 'Pinching'], a: 0 },
+      { q: '4. Aturan langkah kerja standar (SOP) pada 6M termasuk?', o: ['Machine', 'Method', 'Money', 'Market'], a: 1 },
+      { q: '5. Bahan antijamur pada kemasan kerajinan bahan alam adalah?', o: ['Silica gel', 'Glasir', 'Canting', 'Malam'], a: 0 }
+    ];
+    function renderQ() {
+      qBox.innerHTML = qs.map((x, i) => `
+        <div class="q-item" id="qi${i}">
+          <div style="font-weight:700;margin-bottom:5px;">${x.q}</div>
+          ${x.o.map((op, j) => `<label class="q-opt"><input type="radio" name="q${i}" value="${j}"><span>${op}</span></label>`).join('')}
+          <div class="q-fb" id="qf${i}"></div>
+        </div>`).join('');
+      qScore.textContent = '';
+    }
+    function gradeQ() {
+      let s = 0;
+      qs.forEach((x, i) => {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        const item = document.getElementById('qi' + i), fb = document.getElementById('qf' + i);
+        item.classList.remove('ok', 'no');
+        if (sel && +sel.value === x.a) { s++; item.classList.add('ok'); fb.innerHTML = 'Benar!'; }
+        else { item.classList.add('no'); fb.innerHTML = `Jawaban: <b>${x.o[x.a]}</b>`; }
+        fb.classList.add('show');
+      });
+      qScore.textContent = `Skor: ${s * 20}/100`;
+    }
+
+    let clClosing = false;
+    function openChangelog() {
+      clClosing = false;
+      clSheet.classList.remove('closing');
+      clBackdrop.classList.add('open');
+    }
+    function closeChangelog() {
+      if (clClosing || !clBackdrop.classList.contains('open')) return;
+      clClosing = true;
+      clSheet.classList.add('closing');
+      clBackdrop.classList.remove('open');
+      setTimeout(() => {
+        clSheet.classList.remove('closing');
+        clClosing = false;
+      }, 210);
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeChangelog();
+    });
+
+    function makeCover(label, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="160" height="160" rx="24" fill="url(#g)"/><circle cx="80" cy="70" r="34" fill="rgba(255,255,255,0.16)"/><text x="80" y="79" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="24" font-weight="800">${label}</text><rect x="34" y="116" width="92" height="7" rx="3.5" fill="rgba(255,255,255,0.45)"/></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const tracks = [
+      { title: 'Test lagu wkwk, kalau mau ganti ke bawah aja', q: '', cover: makeCover('01', '#ea580c', '#991b1b'), dz: null, mp3: 'intro.mp3', dur: '0:00' },
+      { title: 'Line Without a Hook', q: 'Line Without a Hook Ricky Montgomery', cover: makeCover('LW', '#1d4ed8', '#0f766e'), dz: null, mp3: null, dur: '0:30' },
+      { title: "Merry Christmas, Please Don't Call", q: "Merry Christmas, Please Don't Call Bleachers", cover: makeCover('MC', '#b91c1c', '#92400e'), dz: null, mp3: null, dur: '0:30' },
+      { title: 'Merry Christmas, I Miss You', q: 'Merry Christmas, I Miss You Alex Sampson', cover: makeCover('MY', '#0369a1', '#3730a3'), dz: null, mp3: null, dur: '0:30' },
+      { title: 'Stuck', q: 'Stuck LANY', cover: makeCover('ST', '#6d28d9', '#be185d'), dz: null, mp3: null, dur: '0:30' },
+      { title: 'You!', q: 'You! LANY', cover: makeCover('YO', '#15803d', '#047857'), dz: null, mp3: null, dur: '0:30' }
+    ];
+
+    let idx = 0, playing = false, shuf = false, rep = 'all', searchTimer = null, sugCache = [];
+    const aud = document.getElementById('aud');
+    aud.volume = 0.85;
+
+    async function jsonpSearch(term, limit = 6) {
+      const list = await new Promise(res => {
+        const cb = 'dz_s_' + Math.random().toString(36).slice(2);
+        const s = document.createElement('script');
+        const timer = setTimeout(() => { cleanup(); res([]); }, 3500);
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cb];
+          if (s.parentNode) s.remove();
+        }
+        window[cb] = d => { cleanup(); res(Array.isArray(d?.data) ? d.data : []); };
+        s.onerror = () => { cleanup(); res([]); };
+        s.src = `https://api.deezer.com/search?q=${encodeURIComponent(term)}&limit=${limit}&output=jsonp&callback=${cb}`;
+        document.body.appendChild(s);
+      });
+      if (list.length) return list;
+      try {
+        const r = await fetch(`https://api.deezer.com/search?q=${encodeURIComponent(term)}&limit=${limit}`);
+        const j = await r.json();
+        return Array.isArray(j?.data) ? j.data : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function onSongType() {
+      const kw = songSearchIn.value.trim();
+      clearTimeout(searchTimer);
+      if (!kw) {
+        sugList.classList.remove('show');
+        sugList.innerHTML = '';
+        return;
+      }
+      sugList.classList.add('show');
+      sugList.innerHTML = '<div class="sug-status">mencari...</div>';
+      searchTimer = setTimeout(async () => {
+        const rows = await jsonpSearch(kw, 6);
+        sugCache = rows.filter(r => r && r.title);
+        if (!sugCache.length) {
+          sugList.innerHTML = '<div class="sug-status">ga ketemu</div>';
+          return;
+        }
+        sugList.innerHTML = sugCache.map((r, i) => {
+          const pic = r.album?.cover_medium || r.album?.cover_small || makeCover('♪', '#334155', '#0f172a');
+          return `
+            <div class="sug-item" onclick="pickSuggestion(${i})">
+              <div class="sug-left">
+                <img class="sug-cover" src="${pic}" alt="" />
+                <div class="sug-title">${r.title}</div>
+              </div>
+              <span class="sug-add">+ pilih</span>
+            </div>`;
+        }).join('');
+      }, 240);
+    }
+
+    function pickSuggestion(sIdx) {
+      const item = sugCache[sIdx];
+      if (!item) return;
+      const pic = item.album?.cover_medium || item.album?.cover_small || makeCover('♪', '#334155', '#0f172a');
+      const sec = item.duration ? fmt(Math.min(30, item.duration)) : '0:30';
+      tracks.push({
+        title: item.title,
+        q: item.title,
+        cover: pic,
+        dz: item.preview || null,
+        mp3: null,
+        dur: sec
+      });
+      songSearchIn.value = '';
+      sugList.classList.remove('show');
+      sugList.innerHTML = '';
+      const newIdx = tracks.length - 1;
+      drawUI();
+      selT(newIdx);
+    }
+
+    async function loadTrackMeta(i, force = false) {
+      const t = tracks[i];
+      if (!t || t.mp3 || (!t.q && !t.title)) return null;
+      if (!force && t.dz && t.loadedCover) return t.dz;
+      const rows = await jsonpSearch(t.q || t.title, 1);
+      if (rows[0]) {
+        t.dz = rows[0].preview || t.dz;
+        const pic = rows[0].album?.cover_medium || rows[0].album?.cover_small;
+        if (pic) {
+          t.cover = pic;
+          t.loadedCover = true;
+        }
+      }
+      return t.dz;
+    }
+
+    function preloadCovers() {
+      for (let i = 1; i < tracks.length; i++) {
+        loadTrackMeta(i).then(() => drawUI());
+      }
+    }
+
+    const fmt = n => { const s = Math.floor(n || 0); return `${Math.floor(s/60)}:${s%60<10?'0':''}${s%60}`; };
+
+    function drawUI() {
+      tList.innerHTML = tracks.map((t, i) => `
+        <div class="t-row ${i===idx?'active':''}" onclick="selT(${i})">
+          <div class="t-left">
+            <img class="thumb" src="${t.cover}" alt="" />
+            <div style="min-width:0;"><div class="t-name">${t.title}</div></div>
+          </div>
+          <span class="t-dur">${i===idx && playing ? 'putar' : (t.dur || '0:30')}</span>
+        </div>`).join('');
+      const c = tracks[idx];
+      nowT.textContent = c.title;
+      nowS.textContent = playing ? 'sedang diputar' : 'siap';
+      cov.src = c.cover;
+      cov.classList.toggle('play', playing);
+      fabImg.src = c.cover;
+      playBtn.textContent = playing ? '❚❚' : '▶';
+      fab.classList.toggle('play', playing);
+      fabTxt.textContent = c.title;
+    }
+
+    async function playCur() {
+      const t = tracks[idx];
+      if (!t) return;
+      if (t.mp3) {
+        if (aud.src !== t.mp3) { aud.src = t.mp3; aud.load(); }
+        try { await aud.play(); playing = true; } catch { playing = false; nowS.textContent = 'ketuk play lagi'; }
+        drawUI();
+        return;
+      }
+      nowS.textContent = 'bentar...';
+      const u = await loadTrackMeta(idx, true);
+      if (!u) {
+        playing = false;
+        nowS.textContent = 'audio gak tersedia';
+        drawUI();
+        return;
+      }
+      if (aud.src !== u) { aud.src = u; aud.load(); }
+      try {
+        await aud.play();
+        playing = true;
+      } catch {
+        playing = false;
+        nowS.textContent = 'ketuk tombol play';
+      }
+      drawUI();
+    }
+
+    function togPlay() { if (playing) { playing = false; aud.pause(); drawUI(); } else playCur(); }
+    function selT(i) { idx = i; seek.value = 0; tCur.textContent = '0:00'; playCur(); }
+    function nextT() {
+      if (!shuf) return selT((idx + 1) % tracks.length);
+      let n = idx; while (n === idx && tracks.length > 1) n = Math.floor(Math.random() * tracks.length);
+      selT(n);
+    }
+    function prevT() { if (aud.currentTime > 4) { aud.currentTime = 0; playCur(); } else selT((idx - 1 + tracks.length) % tracks.length); }
+    function doSeek(p) { if (aud.duration) aud.currentTime = (p / 100) * aud.duration; }
+    function setVol(v) { aud.volume = v / 100; }
+    function togShuf() { shuf = !shuf; shufBtn.classList.toggle('on', shuf); }
+    function togRep() { rep = rep === 'all' ? 'one' : 'all'; repBtn.textContent = rep === 'one' ? '🔂' : '🔁'; }
+    function togDrawer() { drawer.classList.toggle('open'); }
+    function togMin(h) { dock.classList.toggle('min', h); fab.classList.toggle('show', h); document.body.classList.toggle('min-pad', h); }
+
+    let firstTap = false;
+    document.addEventListener('pointerdown', () => {
+      if (!firstTap && !playing && idx === 0 && tracks[0].mp3) {
+        firstTap = true;
+        playCur();
+      }
+    }, { once: true });
+
+    aud.addEventListener('timeupdate', () => {
+      tCur.textContent = fmt(aud.currentTime);
+      tTot.textContent = fmt(aud.duration);
+      if (aud.duration) seek.value = Math.floor((aud.currentTime / aud.duration) * 100);
+    });
+    aud.addEventListener('ended', () => { if (rep === 'one') { aud.currentTime = 0; aud.play().catch(()=>{}); } else nextT(); });
+
+    updProg(); renderQ(); drawUI(); preloadCovers();
+    setTimeout(openChangelog, 180);
+  </script>
+</body>
+</html>
